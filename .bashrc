@@ -12,7 +12,7 @@ alias ls='ls --color=auto'
 PS1='[\u@\h \W]\$ '
 
 # Use z script to navigate 
-. /home/judith/z/z.sh
+. $HOME/z/z.sh
 
 # Interactive only: too destructive to have everywhere
 alias  grh='git reset --hard'

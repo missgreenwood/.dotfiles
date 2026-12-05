@@ -36,41 +36,33 @@ augroup END
 
 " PLUGINS
 
-" managed by Vundle. Install like this:
-"       git clone https://github.com/gmarik/vundle.git ~/.vim/bundle/vundle
+call plug#begin()
 
-" start vundle
-filetype off
-set rtp+=~/.vim/bundle/vundle/
-call vundle#begin()
-
-Plugin 'gmarik/vundle'
-
-Plugin 'vim-airline/vim-airline'
+Plug 'vim-airline/vim-airline'
 
 " preview register contents
-Plugin 'junegunn/vim-peekaboo'
+Plug 'junegunn/vim-peekaboo'
 
-Plugin 'airblade/vim-gitgutter'
+Plug 'airblade/vim-gitgutter'
 
-Plugin 'haya14busa/incsearch.vim'
+Plug 'haya14busa/incsearch.vim'
 
 " generate tag file automagically
-Plugin 'craigemery/vim-autotag'
+Plug 'craigemery/vim-autotag'
 let g:autotagTagsFile=".tags"
 
 " automagically add closing braces etc
-Plugin 'Raimondi/delimitMate'
+Plug 'Raimondi/delimitMate'
 
 " add/change/delete quotes/braces/... and more
-Plugin 'tpope/vim-surround'
+Plug 'tpope/vim-surround'
 
-Plugin 'vim-scripts/toggle_words.vim'
+Plug 'vim-scripts/toggle_words.vim'
 noremap <silent> <Leader>o :ToggleWord<CR>
 
 " amazing fuzzy finder
-Plugin 'junegunn/fzf', { 'dir': '~/.fzf', 'do': './install --bin' }
-Plugin 'junegunn/fzf.vim'
+Plug 'junegunn/fzf', { 'dir': '~/.fzf', 'do': './install --bin' }
+Plug 'junegunn/fzf.vim'
 let g:fzf_command_prefix = 'Fzf'
 nnoremap <Leader>b :FzfBuffers<CR>
 nnoremap <Leader>f :FzfFiles<CR>
@@ -86,7 +78,7 @@ let g:fzf_action = {
   \ 'ctrl-j': 'next-history',
   \ }
 
-Plugin 'dense-analysis/ale'
+Plug 'dense-analysis/ale'
 " use Pylint linter 
 let g:ale_linters = {'python': ['pylint']}
 " use autopep8 fixer
@@ -94,7 +86,7 @@ let g:ale_fixers = {'python': ['autopep8']}
 " Fix files on saving
 let g:ale_fix_on_save = 1
 
-Plugin 'benmills/vimux'
+Plug 'benmills/vimux'
 let g:VimuxHeight = "34"
 let g:VimuxOrientation = "v"
 let g:VimuxUseNearest = 1
@@ -104,24 +96,20 @@ nnoremap <Leader>vv :update<CR>:VimuxRunLastCommand<CR>
 nnoremap <Leader>vq :VimuxCloseRunner<CR>
 
 " autocompletion in command mode
-Plugin 'vim-scripts/CmdlineComplete'
+Plug 'vim-scripts/CmdlineComplete'
 cmap <C-p> <Plug>CmdlineCompleteBackward
 cmap <C-n> <Plug>CmdlineCompleteForward
 
-Plugin 'flazz/vim-colorschemes'
+Plug 'flazz/vim-colorschemes'
 
 " Correct folding for Python code
-Plugin 'tmhedberg/SimpylFold'
-
-" Python indentation
-Plugin 'indentpython'
+Plug 'tmhedberg/SimpylFold'
 
 " Smart indentation
-Plugin 'tpope/vim-sleuth'
+Plug 'tpope/vim-sleuth'
 
-" finish vundle
-call vundle#end()
-filetype plugin indent on
+" Initialize plugin system
+call plug#end()
 
 
 " SETTINGS
@@ -305,10 +293,10 @@ vnoremap > >gv
 nnoremap <silent> <leader>ya :set list!<cr>
 
 " appearance
-set background=light
-colorscheme PaperColor
+" set background=light
+colorscheme iceberg
 
 " alternative color schemes
-" colorscheme iceberg
+" colorscheme PaperColor
 " colorscheme luna-term
 
